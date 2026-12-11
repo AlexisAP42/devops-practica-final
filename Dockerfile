@@ -3,12 +3,13 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copiamos el archivo del proyecto y restauramos las dependencias
-COPY ["HolaMundoWeb/HolaMundoWeb.csproj", "HolaMundoWeb/"]
-RUN dotnet restore "HolaMundoWeb/HolaMundoWeb.csproj"
+# (Ahora con la ruta completa desde la raiz del repositorio)
+COPY ["practica-final/HolaMundoWeb/HolaMundoWeb.csproj", "practica-final/HolaMundoWeb/"]
+RUN dotnet restore "practica-final/HolaMundoWeb/HolaMundoWeb.csproj"
 
 # Copiamos todo el codigo y compilamos en modo Release
 COPY . .
-WORKDIR "/src/HolaMundoWeb"
+WORKDIR "/src/practica-final/HolaMundoWeb"
 RUN dotnet publish "HolaMundoWeb.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 # Etapa 2: Imagen final (solo lo necesario para correr)
