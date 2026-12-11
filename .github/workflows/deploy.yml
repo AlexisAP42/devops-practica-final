@@ -25,15 +25,11 @@ jobs:
 
       - name: Build and Push Docker Image
         env:
-          DOCKER_USER: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKER_PASS: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
-          # Usamos el comando nativo de Docker para evitar el bug de la acción
-          echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
-          
-          # Construimos y subimos la imagen
-          docker build -t $DOCKER_USER/devops-practica-final:latest .
-          docker push $DOCKER_USER/devops-practica-final:latest
+          echo -n "$DOCKER_PASS" | docker login -u alexisap42 --password-stdin
+          docker build -t alexisap42/devops-practica-final:latest .
+          docker push alexisap42/devops-practica-final:latest
 
       - name: Trigger Render Deployment
         run: |
